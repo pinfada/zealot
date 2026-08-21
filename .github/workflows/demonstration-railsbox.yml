@@ -1,0 +1,18 @@
+# Construit la démonstration railsbox de Zealot et la publie sur le gh-pages de
+# ce fork. Déclenchement manuel : rien ne part sans qu'on le demande.
+name: Démonstration railsbox
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sandbox:
+    # Épinglé sur un SHA COMPLET, pas sur une branche : la sandbox publiée doit
+    # rester reconstructible à l'identique, et une branche bouge.
+    uses: pinfada/railsbox/.github/workflows/construire-sandbox.yml@c8495e0003b87b1929f61a7b1f74c337483ddcd2
+    permissions:
+      contents: write
+    with:
+      name: zealot
+      railsbox-ref: c8495e0003b87b1929f61a7b1f74c337483ddcd2
+      publish: true

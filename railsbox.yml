@@ -1,0 +1,60 @@
+# Démonstration railsbox de Zealot.
+#
+# Ce fichier et .github/workflows/demonstration-railsbox.yml sont les SEULS
+# ajouts de cette branche : le code de Zealot n'est pas touché, la branche part
+# exactement du tag 6.2.2.
+#
+# railsbox exécute l'application telle quelle dans une VM Linux i386 émulée
+# DANS le navigateur du visiteur. Il n'y a pas de serveur applicatif : chacun
+# reçoit sa propre machine, et ce qu'il y écrit n'existe que chez lui.
+#
+# Les valeurs de ce bloc ne sont JAMAIS évaluées : elles sont écrites telles
+# quelles dans le disque applicatif, que chaque visiteur télécharge et qu'un
+# curieux monte hors ligne. Rien ici n'est un secret, et rien ne doit l'être.
+env:
+  # Le cluster PostgreSQL de la sandbox écoute sur le loopback de la VM, en
+  # authentification trust avec le rôle postgres. Zealot attend un rôle zealot :
+  # sans ce mappage, db:create échoue sur un rôle inexistant. Ce couple n'est
+  # pas un secret publié par mégarde — c'est l'accès à une base qui n'écoute
+  # que dans une VM dont le visiteur est root.
+  ZEALOT_POSTGRES_HOST: "localhost"
+  ZEALOT_POSTGRES_PORT: "5432"
+  ZEALOT_POSTGRES_USERNAME: "postgres"
+  ZEALOT_POSTGRES_PASSWORD: "postgres"
+  ZEALOT_POSTGRES_DB_NAME: "zealot"
+  ZEALOT_POSTGRES_SSLMODE: "disable"
+
+  # Domaine seul, sans protocole ni chemin : c'est ce que demande la
+  # configuration de Zealot. Le préfixe /zealot/app relève de
+  # RAILS_RELATIVE_URL_ROOT, que railsbox pose lui-même.
+  ZEALOT_DOMAIN: "pinfada.github.io"
+
+  # Zealot prévoit son propre mode invité : parcourir les versions sans compte.
+  # C'est le parcours présenté par cette démonstration.
+  ZEALOT_GUEST_MODE: "true"
+  ZEALOT_LOGIN_ENABLED: "true"
+
+  # Sentry est actif par défaut en production et tente d'atteindre son ingest à
+  # chaque erreur. La VM n'a AUCUN réseau sortant : chaque tentative coûterait
+  # une résolution DNS qui expire.
+  ZEALOT_SENTRY_DISABLE: "1"
+
+  # GoodJob tourne en mode async DANS le processus web, et un initializer de
+  # Zealot fige ce mode. Restent ses deux robinets, et ils suffisent : le pool
+  # de connexions vaut 5, écrit en dur dans database.yml, et cinq threads
+  # GoodJob ne laissaient rien à Puma — le boot rendait des
+  # ActiveRecord::ConnectionTimeoutError. Un seul thread différé, et un sondage
+  # rare : une démonstration n'a aucun traitement de fond à exécuter.
+  ZEALOT_WORKER_CONCURRENCY: "1"
+  ZEALOT_WORKER_POLL_INTERVAL: "3600"
+
+  # Le mot de passe d'administration n'est PAS déclaré ici : Zealot retombe sur
+  # son propre défaut documenté. Le préciser reviendrait à distribuer une donnée
+  # de démonstration dans un disque public, pour un parcours qui n'en a pas
+  # besoin — le mode invité suffit à tout voir.
+  ZEALOT_ADMIN_EMAIL: "demo@zealot.local"
+
+# Le couple postgres/postgres ci-dessus porte le mot « PASSWORD » : la détection
+# refuserait la construction sans cette déclaration, et elle a raison de le
+# faire par défaut.
+env_assume_public: [ZEALOT_POSTGRES_PASSWORD]

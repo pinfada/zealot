@@ -1,3 +1,9 @@
+# MESURE DE VENTILATION, branche temporaire — ne pas fusionner.
+#
+# Meme SHA railsbox que la mesure de woofed-crm, meme base 3.3-r3, publish
+# false : on ne collecte que la ventilation du disque, sans remplacer la
+# demonstration publiee. Comparer sur des bases differentes fausserait var/pg
+# et opt/systeme, deux des cinq postes compares.
 # Construit la démonstration railsbox de Zealot et la publie sur le gh-pages de
 # ce fork. Déclenchement manuel : rien ne part sans qu'on le demande.
 name: Démonstration railsbox
@@ -9,10 +15,11 @@ jobs:
   sandbox:
     # Épinglé sur un SHA COMPLET, pas sur une branche : la sandbox publiée doit
     # rester reconstructible à l'identique, et une branche bouge.
-    uses: pinfada/railsbox/.github/workflows/construire-sandbox.yml@c8495e0003b87b1929f61a7b1f74c337483ddcd2
+    uses: pinfada/railsbox/.github/workflows/construire-sandbox.yml@81e7e924f43e45b09cd4896053f5513cc84aa7cb
     permissions:
       contents: write
     with:
       name: zealot
-      railsbox-ref: c8495e0003b87b1929f61a7b1f74c337483ddcd2
-      publish: true
+      railsbox-ref: 81e7e924f43e45b09cd4896053f5513cc84aa7cb
+      base: "3.3-r3"
+      publish: false

@@ -1,0 +1,21 @@
+{
+  "name": "zealot",
+  "baseName": "base-3.3-r2",
+  "kernel": "https://pinfada.github.io/railsbox-assets/base-3.3-r2/base-3.3-r2-vmlinuz",
+  "initrd": "https://pinfada.github.io/railsbox-assets/base-3.3-r2/base-3.3-r2-initrd",
+  "disk": "https://pinfada.github.io/railsbox-assets/base-3.3-r2/base-3.3-r2.ext2.zst",
+  "diskSize": 1790967808,
+  "appDisk": "disks/zealot-app-f717cf9e525f.ext2.zst",
+  "appDiskSize": 536870912,
+  "cmdline": "root=/dev/sda rw console=ttyS0 init=/opt/rib/guest-init.sh net.ifnames=0 quiet loglevel=4",
+  "memoryMb": 1024,
+  "mountPath": "/zealot/app",
+  "database": "postgresql",
+  "builtAt": "2026-12-30T18:24:00Z",
+  "diskChunkSize": 4194304,
+  "appDiskChunkSize": 4194304,
+  "state": "disks/zealot-split-state-3b22b61819d1.bin.gz",
+  "stateFor": "2026-12-30T18:24:00Z",
+  "stateForAppDiskSha256": "f717cf9e525f9f14f7f0c410a0e998a4732321e28b807a4785dbd5a3d96e5c6b",
+  "appDiskSha256": "f717cf9e525f9f14f7f0c410a0e998a4732321e28b807a4785dbd5a3d96e5c6b"
+}

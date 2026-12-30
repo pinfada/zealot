@@ -9,10 +9,10 @@ jobs:
   sandbox:
     # Épinglé sur un SHA COMPLET, pas sur une branche : la sandbox publiée doit
     # rester reconstructible à l'identique, et une branche bouge.
-    uses: pinfada/railsbox/.github/workflows/construire-sandbox.yml@c8495e0003b87b1929f61a7b1f74c337483ddcd2
+    uses: pinfada/railsbox/.github/workflows/construire-sandbox.yml@583d2bf9bbdee53ae42e52d5b0fa17349ec76149
     permissions:
       contents: write
     with:
       name: zealot
-      railsbox-ref: c8495e0003b87b1929f61a7b1f74c337483ddcd2
+      railsbox-ref: 583d2bf9bbdee53ae42e52d5b0fa17349ec76149
       publish: true
